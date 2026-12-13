@@ -116,7 +116,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betw
 <footer>
   <div class="wrap">
     <span>Petit pot de beurre · céramique faite main à Montréal</span>
-    <span>Questions : bijj.inspire@gmail.com · Instagram <a href="https://www.instagram.com/sophiebijj/">@SophieBijj</a></span>
+    <span>Questions : <a href="mailto:petitpotdebeurre@gmail.com">petitpotdebeurre@gmail.com</a> · Instagram <a href="https://www.instagram.com/p.potdebeurre/">@p.potdebeurre</a></span>
   </div>
 </footer>
 
@@ -135,7 +135,7 @@ const P=[
 {id:'i',n:4,nom:'Petit bol blanc-gris',prix:35,desc:"Intérieur blanc-gris brillant, extérieur moitié émaillé, moitié grès brut. Parfait pour la soupe ou les céréales.",stripe:'https://buy.stripe.com/6oU3cp0jTgIy5oB9qhe3e08',vendu:false},
 {id:'j',n:4,nom:'Bol bleu nuit',prix:40,desc:"Bleu nuit profond aux nuances cobalt, pied en grès brut. Un bol qui donne envie de le garder dans les mains.",stripe:'https://buy.stripe.com/4gMbIV9Utdwm9ER7i9e3e09',vendu:false}
 ];
-const MAIL='bijj.inspire@gmail.com';
+const MAIL='petitpotdebeurre@gmail.com';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const grid=document.getElementById('grid');
 grid.innerHTML=P.map(p=>{
