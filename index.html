@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Petit pot de beurre</title>
+<meta name="claude:search" content="Boutique en ligne de céramique faite main : tasses, gobelets et bols uniques, avec photos, prix et réservation. Fond jaune beurre, typographie à empattements, grille de pièces avec galerie de photos par pièce. Ramassage sur le Plateau, à Montréal.">
+<meta name="description" content="Céramique faite main à Montréal. Tasses, gobelets et bols en pièces uniques, ramassage sur le Plateau.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbf4df,#1c1a14);--butter:light-dark(#f4d77c,#3a3015);--ink:light-dark(#2b2614,#f6eed4);--soft:light-dark(#6b6246,#c9bf9f);--card:light-dark(#fffaf0,#26231a);--lilac:light-dark(#7a4fc0,#c3a4f2);--line:light-dark(#e6d9b2,#3d382a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Gloock,Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+html{scroll-padding-top:20px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--butter)}
+.nav{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between;padding-block:18px}
+.logo{font-family:Gloock,serif;font-size:22px;text-decoration:none}
+.nav nav{display:flex;gap:20px;flex-wrap:wrap}
+.nav nav a{text-decoration:none;font-weight:500;padding:10px 0}
+.nav nav a:hover{text-decoration:underline}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;padding-block:clamp(24px,5vw,64px) clamp(40px,6vw,80px)}
+.hero h1{font-size:clamp(44px,7vw,84px)}
+.hero p{font-size:clamp(17px,1.6vw,20px);max-width:32em;margin:20px 0 28px}
+.hero img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:180px 180px 16px 16px;display:block}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:600;text-decoration:none;border:0;font:inherit;font-weight:600;cursor:pointer}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--lilac);outline-offset:3px}
+@media(max-width:720px){.hero{grid-template-columns:1fr}.hero img{aspect-ratio:1;border-radius:140px 140px 14px 14px}}
+</style>
+<header class="top">
+  <div class="wrap nav">
+    <a class="logo" href="#">Petit pot de beurre</a>
+    <nav><a href="#pieces">Pièces</a><a href="#ramassage">Ramassage</a><a href="#entretien">Entretien</a></nav>
+  </div>
+  <div class="wrap hero">
+    <div>
+      <h1>Céramique faite main, une pièce à la fois</h1>
+      <p>Tasses, gobelets et bols tournés et émaillés à Montréal. Chaque pièce est unique : quand elle part, elle ne revient pas. Ramassage sur le Plateau.</p>
+      <a class="btn" href="#pieces">Voir les pièces</a>
+    </div>
+    <img src="img/d-2.jpg" alt="Tasse visage vert olive avec deux oreilles, posée sur une table en bois">
+  </div>
+</header>
+
+<style>
+.shop{padding-block:clamp(48px,7vw,88px)}
+.shop h2{font-size:clamp(32px,4.5vw,48px);margin-bottom:8px}
+.lead{color:var(--soft);margin:0 0 32px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:28px}
+.card{background:var(--card);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.card.sold{opacity:.55}
+.gal{position:relative}
+.strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+.strip img{flex:0 0 100%;width:100%;aspect-ratio:4/5;object-fit:cover;scroll-snap-align:start;display:block}
+.arr{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,250,240,.85);color:#2b2614;font-size:20px;cursor:pointer}
+.arr.p{left:8px}.arr.n{right:8px}
+.dots{position:absolute;bottom:10px;left:0;right:0;display:flex;justify-content:center;gap:6px}
+.dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.55)}
+.dots i.on{background:#fff}
+.tag{position:absolute;top:12px;left:12px;background:var(--ink);color:var(--bg);padding:4px 12px;border-radius:999px;font-size:14px;font-weight:600}
+.info{padding:18px 20px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.info h3{font-size:24px}
+.price{font-weight:600;font-size:18px;white-space:nowrap}
+.info p{margin:0;color:var(--soft);font-size:15.5px}
+.info .btn{margin-top:auto;align-self:flex-start}
+.info .btn.alt{background:var(--lilac);color:#fff}
+.mail{font-size:14px;color:var(--soft)}
+</style>
+<main id="pieces" class="shop wrap">
+  <h2>Les pièces</h2>
+  <p class="lead">Faites glisser les photos pour voir chaque pièce sous tous ses angles.</p>
+  <div class="grid" id="grid"></div>
+</main>
+
+<style>
+.band{background:var(--butter)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(28px,5vw,64px);padding-block:clamp(48px,7vw,80px)}
+.cols h2{font-size:clamp(28px,3.5vw,38px);margin-bottom:14px}
+.cols p{margin:0 0 12px;max-width:34em}
+.cols ol{margin:0;padding-left:1.2em}
+.cols li{margin-bottom:8px}
+</style>
+<section class="band">
+  <div class="wrap cols">
+    <div id="ramassage">
+      <h2>Ramassage</h2>
+      <p>Pas d'expédition pour l'instant : les pièces se ramassent à Montréal, sur le Plateau.</p>
+      <ol>
+        <li>Studio Cosmos, 1996 avenue Laurier Est</li>
+        <li>Ou près du métro Mont-Royal (adresse exacte envoyée après l'achat)</li>
+      </ol>
+      <p>Tu choisis le lieu au moment du paiement, puis on fixe ensemble le moment du ramassage, dans les 48 h.</p>
+    </div>
+    <div id="entretien">
+      <h2>Entretien</h2>
+      <p>Compatible lave-vaisselle. Un lavage doux est recommandé pour garder l'éclat de l'émail plus longtemps.</p>
+      <p>Chaque pièce est façonnée à la main : de petites variations de forme et d'émail font partie de son caractère.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+footer{padding-block:36px;font-size:15px;color:var(--soft)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
+</style>
+<footer>
+  <div class="wrap">
+    <span>Petit pot de beurre · céramique faite main à Montréal</span>
+    <span>Questions : bijj.inspire@gmail.com · Instagram <a href="https://www.instagram.com/sophiebijj/">@SophieBijj</a></span>
+  </div>
+</footer>
+
+<script>
+{
+// Pour chaque pièce : stripe = lien de paiement Stripe (laisser "" pour la réservation par courriel), vendu = true quand la pièce est partie.
+const P=[
+{id:'d',n:4,nom:'Tasse visage vert olive',prix:50,desc:"Émail vert olive brillant, un visage modelé à la main et deux petites oreilles. Une tasse qui vous regarde boire votre café.",stripe:'https://buy.stripe.com/7sY3cp9UteAqcR36e5e3e00',vendu:false},
+{id:'k',n:1,nom:'Tasse visage blanche',prix:50,desc:"Visage sculpté en relief sur un émail blanc doux, avec ses deux oreilles. Sœur de la tasse vert olive.",stripe:'https://buy.stripe.com/14A28lfeN4ZQ5oB45Xe3e01',vendu:false},
+{id:'b',n:5,nom:'Tasse bleu-vert moucheté',prix:35,desc:"Émail bleu-vert profond, moucheté, avec des coulures plus claires et un bord brun. Belle anse bien en main.",stripe:'https://buy.stripe.com/5kQ4gt0jT1NE3gt8mde3e02',vendu:false},
+{id:'a',n:2,nom:'Tasse bleu nuit',prix:35,desc:"Bleu nuit intense aux reflets cobalt, qui s'éclaircit en brun sur le bord. Grès laissé brut au pied.",stripe:'https://buy.stripe.com/28EdR34A963U6sF9qhe3e03',vendu:false},
+{id:'c',n:5,nom:'Gobelet blanc-gris côtelé',prix:32,desc:"Émail blanc-gris aux reflets lilas sur les rainures du tournage, moitié basse en grès brut. Pour le café, l'eau ou le vin.",stripe:'https://buy.stripe.com/4gM28leaJ0JA5oBbype3e04',vendu:false},
+{id:'f',n:4,nom:'Gobelet blanc élancé',prix:32,desc:"Forme haute et évasée, émail blanc mat qui laisse deviner les lignes du tournage.",stripe:'https://buy.stripe.com/3cIaER7Ml3VMbMZbype3e05',vendu:false},
+{id:'h',n:5,nom:'Gobelet à taille pincée',prix:32,desc:"Blanc doux, légèrement resserré au milieu pour se tenir naturellement dans la main.",stripe:'https://buy.stripe.com/9B628l6Ih77Y6sF0TLe3e06',vendu:false},
+{id:'e',n:4,nom:'Bol vert céladon',prix:40,desc:"Vert céladon aux coups de pinceau visibles, rainures de tournage à l'intérieur et bord doré.",stripe:'https://buy.stripe.com/fZuaER4A963U6sFeKBe3e07',vendu:false},
+{id:'i',n:4,nom:'Petit bol blanc-gris',prix:35,desc:"Intérieur blanc-gris brillant, extérieur moitié émaillé, moitié grès brut. Parfait pour la soupe ou les céréales.",stripe:'https://buy.stripe.com/6oU3cp0jTgIy5oB9qhe3e08',vendu:false},
+{id:'j',n:4,nom:'Bol bleu nuit',prix:40,desc:"Bleu nuit profond aux nuances cobalt, pied en grès brut. Un bol qui donne envie de le garder dans les mains.",stripe:'https://buy.stripe.com/4gMbIV9Utdwm9ER7i9e3e09',vendu:false}
+];
+const MAIL='bijj.inspire@gmail.com';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const grid=document.getElementById('grid');
+grid.innerHTML=P.map(p=>{
+  const imgs=Array.from({length:p.n},(_,i)=>`<img src="img/${p.id}-${i+1}.jpg" alt="${esc(p.nom)}, photo ${i+1}" loading="lazy">`).join('');
+  const nav=p.n>1?`<button class="arr p" aria-label="Photo précédente">‹</button><button class="arr n" aria-label="Photo suivante">›</button><div class="dots">${'<i></i>'.repeat(p.n)}</div>`:'';
+  const sujet=encodeURIComponent('Réservation : '+p.nom);
+  const act=p.vendu?'':(p.stripe?`<a class="btn" href="${esc(p.stripe)}">Acheter · paiement sécurisé</a>`:`<a class="btn alt" href="mailto:${MAIL}?subject=${sujet}">Réserver par courriel</a><span class="mail">ou écrire à ${MAIL}</span>`);
+  return `<article class="card${p.vendu?' sold':''}"><div class="gal"><div class="strip">${imgs}</div>${nav}${p.vendu?'<span class="tag">Vendu</span>':''}</div><div class="info"><div class="row"><h3>${esc(p.nom)}</h3><span class="price">${p.prix} $</span></div><p>${esc(p.desc)}</p>${act}</div></article>`;
+}).join('');
+for(const g of grid.querySelectorAll('.gal')){
+  const s=g.querySelector('.strip'),d=[...g.querySelectorAll('.dots i')];
+  const cur=()=>Math.round(s.scrollLeft/s.clientWidth);
+  const go=i=>s.scrollTo({left:i*s.clientWidth,behavior:'smooth'});
+  const mark=()=>d.forEach((x,i)=>x.classList.toggle('on',i===cur()));
+  mark();s.addEventListener('scroll',mark,{passive:true});
+  g.querySelector('.p')?.addEventListener('click',()=>go(Math.max(0,cur()-1)));
+  g.querySelector('.n')?.addEventListener('click',()=>go(Math.min(d.length-1,cur()+1)));
+  s.tabIndex=0;s.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(Math.min(d.length-1,cur()+1));if(e.key==='ArrowLeft')go(Math.max(0,cur()-1))});
+}
+}
+</script>
+</body>
+</html>
