@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gloock&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fbf4df,#1c1a14);--butter:light-dark(#f4d77c,#3a3015);--ink:light-dark(#2b2614,#f6eed4);--soft:light-dark(#6b6246,#c9bf9f);--card:light-dark(#fffaf0,#26231a);--lilac:light-dark(#7a4fc0,#c3a4f2);--line:light-dark(#e6d9b2,#3d382a)}
+:root{color-scheme:light dark;--bg:light-dark(#FFFCE0,#1c1a14);--butter:light-dark(#FFF7C0,#3a3015);--ink:light-dark(#2b2614,#f6eed4);--soft:light-dark(#6b6246,#c9bf9f);--card:light-dark(#fffaf0,#26231a);--lilac:light-dark(#7a4fc0,#c3a4f2);--line:light-dark(#EADB93,#3d382a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
@@ -41,7 +41,7 @@ html{scroll-padding-top:20px;scroll-behavior:smooth}
 <header class="top">
   <div class="wrap nav">
     <a class="logo" href="#">Petit pot de beurre</a>
-    <nav><a href="#pieces">Pièces</a><a href="#ramassage">Où récupérer vos pièces</a><a href="#entretien">Entretien</a></nav>
+    <nav><a href="#pieces">Pièces</a><a href="#apropos">À propos</a><a href="#ramassage">Où récupérer vos pièces</a></nav>
   </div>
   <div class="wrap hero">
     <div>
@@ -49,7 +49,7 @@ html{scroll-padding-top:20px;scroll-behavior:smooth}
       <p>Tasses, gobelets et bols tournés et émaillés à Montréal. Chaque pièce est unique : quand elle part, elle ne revient pas. Pas de livraison : vous récupérez votre achat à l'atelier, sur le Plateau.</p>
       <a class="btn" href="#pieces">Voir les pièces</a>
     </div>
-    <img src="img/d-2.jpg" alt="Tasse visage vert olive avec deux oreilles, posée sur une table en bois">
+    <img src="img/k-1.jpg" alt="Tasse visage blanche avec deux oreilles, posée sur une table en bois">
   </div>
 </header>
 
@@ -58,7 +58,7 @@ html{scroll-padding-top:20px;scroll-behavior:smooth}
 .shop h2{font-size:clamp(32px,4.5vw,48px);margin-bottom:8px}
 .lead{color:var(--soft);margin:0 0 32px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:28px}
-.card{background:var(--card);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
 .card.sold{opacity:.55}
 .gal{position:relative}
 .strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
@@ -86,12 +86,28 @@ html{scroll-padding-top:20px;scroll-behavior:smooth}
 </main>
 
 <style>
+.about{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,5vw,64px);align-items:center;padding-block:clamp(40px,6vw,72px) clamp(56px,8vw,96px)}
+.about img{width:100%;aspect-ratio:1;object-fit:cover;object-position:35% 30%;border-radius:16px 16px 180px 180px;display:block}
+.about h2{font-size:clamp(32px,4.5vw,48px);margin-bottom:18px}
+.about p{margin:0 0 14px;max-width:34em;font-size:17px}
+@media(max-width:720px){.about{grid-template-columns:1fr}}
+</style>
+<section id="apropos" class="wrap about">
+  <img src="img/sophie.jpg" alt="Sophie assise par terre, un bol vert céladon dans les mains, entourée de ses tasses, gobelets et bols" loading="lazy">
+  <div>
+    <h2>À propos</h2>
+    <p>Je m'appelle Sophie. Je tourne, j'émaille et je cuis chaque pièce à la main, à Montréal.</p>
+    <p>Musicienne et artiste de la voix et du mouvement, j'aborde l'argile avec la même écoute : je laisse la matière guider la forme, et l'émail faire ses surprises à la cuisson.</p>
+    <p>Petit pot de beurre, ce sont des pièces simples, faites pour servir tous les jours et pour être tenues dans la main.</p>
+  </div>
+</section>
+
+<style>
 .band{background:var(--butter)}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(28px,5vw,64px);padding-block:clamp(48px,7vw,80px)}
 .cols h2{font-size:clamp(28px,3.5vw,38px);margin-bottom:14px}
 .cols p{margin:0 0 12px;max-width:34em}
-.cols ol{margin:0;padding-left:1.2em}
-.cols li{margin-bottom:8px}
+.cols h3{font-size:22px;margin-bottom:10px}
 </style>
 <section class="band">
   <div class="wrap cols">
@@ -101,8 +117,8 @@ html{scroll-padding-top:20px;scroll-behavior:smooth}
       <p><strong>1996 avenue Laurier Est, Montréal</strong></p>
       <p>Après le paiement, je vous écris dans les 48 h pour fixer le moment.</p>
     </div>
-    <div id="entretien">
-      <h2>Entretien</h2>
+    <div>
+      <h3>Bon à savoir</h3>
       <p>Compatible lave-vaisselle. Un lavage doux est recommandé pour garder l'éclat de l'émail plus longtemps.</p>
       <p>Chaque pièce est façonnée à la main : de petites variations de forme et d'émail font partie de son caractère.</p>
     </div>
