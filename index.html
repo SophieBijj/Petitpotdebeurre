@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Petit pot de beurre</title>
-<meta name="claude:search" content="Boutique en ligne de céramique faite main : tasses, gobelets, bols et petits vases uniques, avec photos, prix et réservation. Fond jaune beurre, typographie à empattements, grille de pièces avec galerie de photos par pièce. Ramassage sur le Plateau, à Montréal.">
+<meta name="claude:search" content="Boutique en ligne de céramique faite main : tasses, gobelets, bols et petits vases uniques, avec photos, prix et réservation. Fond crème avec aquarelle jaune, typographie à empattements, grille de pièces avec galerie de photos par pièce. Ramassage sur le Plateau, à Montréal.">
 <meta name="description" content="Céramique faite main à Montréal. Bols, tasses et vases en pièces uniques, ramassage sur le Plateau.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Hahmlet:wght@700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:#FFFCE0;--butter:#FFF7C0;--ink:#2b2614;--soft:#6b6246;--card:#fffaf0;--lilac:#7a4fc0;--line:#EADB93}
+:root{color-scheme:light;--bg:#FDF9EF;--butter:#FFF7C0;--ink:#2b2614;--soft:#6b6246;--card:#fffdf7;--lilac:#7a4fc0;--line:#E6DFC4}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Gloock,Georgia,serif;font-weight:400;line-height:1.05;margin:0}
@@ -23,9 +23,11 @@ html{scroll-padding-top:20px;scroll-behavior:smooth}
 <body>
 
 <style>
-.top{background:var(--butter)}
+.top{background:var(--bg) url(img/aquarelle.jpg) right top/auto 100% no-repeat}
+@media(min-width:721px){.top{background:linear-gradient(to bottom,transparent 65%,var(--bg)),var(--bg) url(img/aquarelle.jpg) right center/auto 100% no-repeat}.hero{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}.hero img{max-width:430px;justify-self:center}}
+@media(max-width:720px){.top{background-size:60% auto;background-position:right -40px top}}
 .nav{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between;padding-block:18px}
-.logo{font-family:Gloock,serif;font-size:22px;text-decoration:none}
+.logo{font-family:Hahmlet,Georgia,serif;font-weight:700;font-size:clamp(26px,3vw,34px);line-height:1;color:var(--ink);text-decoration:none;letter-spacing:-.01em}
 .nav nav{display:flex;gap:20px;flex-wrap:wrap}
 .nav nav a{text-decoration:none;font-weight:500;padding:10px 0}
 .nav nav a:hover{text-decoration:underline}
@@ -157,7 +159,7 @@ const P=[
 {id:'f',t:'Gobelets',n:4,nom:'Gobelet blanc élancé',prix:32,desc:"Forme haute et évasée, émail blanc mat qui laisse deviner les lignes du tournage.",stripe:'https://buy.stripe.com/3cIaER7Ml3VMbMZbype3e05',vendu:false},
 {id:'h',t:'Gobelets',n:5,nom:'Gobelet opale à taille pincée',prix:32,desc:"Émail opale, légèrement resserré au milieu pour se tenir naturellement dans la main.",stripe:'https://buy.stripe.com/9B628l6Ih77Y6sF0TLe3e06',vendu:false},
 {id:'e',t:'Bols',n:4,nom:'Bol vert céladon',prix:40,desc:"Vert céladon aux coups de pinceau visibles, rainures de tournage à l'intérieur et bord doré.",stripe:'https://buy.stripe.com/fZuaER4A963U6sFeKBe3e07',vendu:false},
-{id:'i',t:'Bols',n:4,nom:'Bol opale à céréales',prix:35,desc:"Intérieur opale brillant aux nuances bleutées, une touche lavande sur le bord, extérieur moitié émaillé, moitié grès brut. Parfait pour la soupe ou les céréales.",stripe:'https://buy.stripe.com/6oU3cp0jTgIy5oB9qhe3e08',vendu:false},
+{id:'i',t:'Bols',n:4,nom:'Bol opale à céréales',prix:35,desc:"Intérieur opale brillant aux nuances bleutées, une touche lavande sur le bord, extérieur moitié émaillé, moitié grès brut. Parfait pour la soupe ou les céréales.",stripe:'https://buy.stripe.com/14A7sFd6F2RI5oB45Xe3e0j',vendu:false},
 {id:'j',t:'Bols',n:4,nom:'Bol bleu nuit',prix:40,desc:"Bleu nuit profond aux nuances cobalt, pied en grès brut. Un bol qui donne envie de le garder dans les mains.",stripe:'https://buy.stripe.com/4gMbIV9Utdwm9ER7i9e3e09',vendu:false},
 {id:'l',t:'Coupelles',n:3,nom:'Coupelles vert olive, la paire',prix:32,desc:"Deux petites coupelles en émail vert olive brillant, à la paroi texturée à l'outil. Vendues ensemble. Pour le saké, les bagues ou les noyaux.",stripe:'https://buy.stripe.com/dRmfZbaYx4ZQ4kx1XPe3e0a',vendu:false},
 {id:'m',t:'Vases',n:2,nom:'Mini vase blanc',prix:22,desc:"Petit vase rond à col court, émail blanc crème brillant. Pour un arrangement floral minimaliste ou les moustaches noires de votre chat.",stripe:'https://buy.stripe.com/4gM28l7MlboecR345Xe3e0b',vendu:false},
