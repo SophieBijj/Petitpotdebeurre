@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Petit pot de beurre</title>
-<meta name="claude:search" content="Boutique en ligne de céramique faite main : tasses, gobelets et bols uniques, avec photos, prix et réservation. Fond jaune beurre, typographie à empattements, grille de pièces avec galerie de photos par pièce. Ramassage sur le Plateau, à Montréal.">
-<meta name="description" content="Céramique faite main à Montréal. Tasses, gobelets et bols en pièces uniques, ramassage sur le Plateau.">
+<meta name="claude:search" content="Boutique en ligne de céramique faite main : tasses, gobelets, bols et petits vases uniques, avec photos, prix et réservation. Fond jaune beurre, typographie à empattements, grille de pièces avec galerie de photos par pièce. Ramassage sur le Plateau, à Montréal.">
+<meta name="description" content="Céramique faite main à Montréal. Bols, tasses et vases en pièces uniques, ramassage sur le Plateau.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gloock&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -31,6 +31,7 @@ html{scroll-padding-top:20px;scroll-behavior:smooth}
 .nav nav a:hover{text-decoration:underline}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;padding-block:clamp(24px,5vw,64px) clamp(40px,6vw,80px)}
 .hero h1{font-size:clamp(44px,7vw,84px)}
+.kick{margin:0 0 14px;text-transform:uppercase;letter-spacing:.32em;font-weight:500;font-size:clamp(13px,1.3vw,16px)}
 .hero p{font-size:clamp(17px,1.6vw,20px);max-width:32em;margin:20px 0 28px}
 .hero img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:180px 180px 16px 16px;display:block}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:600;text-decoration:none;border:0;font:inherit;font-weight:600;cursor:pointer}
@@ -44,7 +45,8 @@ html{scroll-padding-top:20px;scroll-behavior:smooth}
   </div>
   <div class="wrap hero">
     <div>
-      <h1>Uniques et utiles</h1>
+      <p class="kick">Bols, tasses, vases</p>
+      <h1>Utiles et uniques</h1>
       <p>Tasses, gobelets et bols tournés et émaillés à Montréal. Chaque pièce est unique : quand elle part, elle ne revient pas. Ramassage à l'atelier sur le Plateau (livraison non disponible pour l'instant).</p>
       <a class="btn" href="#pieces">Voir les pièces</a>
     </div>
@@ -77,10 +79,16 @@ html{scroll-padding-top:20px;scroll-behavior:smooth}
 .info .btn{margin-top:auto;align-self:flex-start}
 .info .btn.alt{background:var(--lilac);color:#fff}
 .mail{font-size:14px;color:var(--soft)}
+.filtres{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px}
+.filtres button{font:inherit;font-size:15px;font-weight:600;padding:8px 16px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.filtres button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.filtres small{font-weight:400;opacity:.7;margin-left:4px}
+.card[hidden]{display:none}
 </style>
 <main id="pieces" class="shop wrap">
   <h2>Les pièces</h2>
   <p class="lead">Faites glisser les photos pour voir chaque pièce sous tous ses angles.</p>
+  <div class="filtres" id="filtres" role="group" aria-label="Filtrer par sorte"></div>
   <div class="grid" id="grid"></div>
 </main>
 
@@ -141,16 +149,25 @@ footer .vire{flex-basis:100%;font-style:italic;font-size:14px;margin:6px 0 0;ove
 {
 // Pour chaque pièce : stripe = lien de paiement Stripe (laisser "" pour la réservation par courriel), vendu = true quand la pièce est partie.
 const P=[
-{id:'d',n:4,nom:'Tasse visage vert olive',prix:50,desc:"Émail vert olive brillant, un visage modelé à la main et deux petites oreilles. Une tasse qui vous regarde boire votre café.",stripe:'https://buy.stripe.com/7sY3cp9UteAqcR36e5e3e00',vendu:false},
-{id:'k',n:1,nom:'Tasse visage blanche',prix:50,desc:"Visage sculpté en relief sous un émail blanc mat, avec ses deux oreilles. Sœur de la tasse vert olive.",stripe:'https://buy.stripe.com/14A28lfeN4ZQ5oB45Xe3e01',vendu:false},
-{id:'b',n:5,nom:'Tasse bleu-vert moucheté',prix:35,desc:"Émail bleu-vert profond, moucheté, avec des coulures plus claires et un bord brun. Belle anse bien en main.",stripe:'https://buy.stripe.com/5kQ4gt0jT1NE3gt8mde3e02',vendu:false},
-{id:'a',n:2,nom:'Tasse bleu nuit',prix:35,desc:"Bleu nuit intense aux reflets cobalt, qui s'éclaircit en brun sur le bord. Grès laissé brut au pied.",stripe:'https://buy.stripe.com/28EdR34A963U6sF9qhe3e03',vendu:false},
-{id:'c',n:5,nom:'Gobelet opale côtelé',prix:32,desc:"Émail opale aux reflets lavande et rosés sur les rainures du tournage, moitié basse en grès brut. Pour le café, l'eau ou le vin.",stripe:'https://buy.stripe.com/4gM28leaJ0JA5oBbype3e04',vendu:false},
-{id:'f',n:4,nom:'Gobelet blanc élancé',prix:32,desc:"Forme haute et évasée, émail blanc mat qui laisse deviner les lignes du tournage.",stripe:'https://buy.stripe.com/3cIaER7Ml3VMbMZbype3e05',vendu:false},
-{id:'h',n:5,nom:'Gobelet opale à taille pincée',prix:32,desc:"Émail opale, légèrement resserré au milieu pour se tenir naturellement dans la main.",stripe:'https://buy.stripe.com/9B628l6Ih77Y6sF0TLe3e06',vendu:false},
-{id:'e',n:4,nom:'Bol vert céladon',prix:40,desc:"Vert céladon aux coups de pinceau visibles, rainures de tournage à l'intérieur et bord doré.",stripe:'https://buy.stripe.com/fZuaER4A963U6sFeKBe3e07',vendu:false},
-{id:'i',n:4,nom:'Petit bol opale',prix:35,desc:"Intérieur opale brillant aux nuances bleutées, une touche lavande sur le bord, extérieur moitié émaillé, moitié grès brut. Parfait pour la soupe ou les céréales.",stripe:'https://buy.stripe.com/6oU3cp0jTgIy5oB9qhe3e08',vendu:false},
-{id:'j',n:4,nom:'Bol bleu nuit',prix:40,desc:"Bleu nuit profond aux nuances cobalt, pied en grès brut. Un bol qui donne envie de le garder dans les mains.",stripe:'https://buy.stripe.com/4gMbIV9Utdwm9ER7i9e3e09',vendu:false}
+{id:'d',t:'Tasses',n:4,nom:'Tasse visage vert olive',prix:50,desc:"Émail vert olive brillant, un visage modelé à la main et deux petites oreilles. Une tasse qui vous regarde boire votre café.",stripe:'https://buy.stripe.com/7sY3cp9UteAqcR36e5e3e00',vendu:false},
+{id:'k',t:'Tasses',n:1,nom:'Tasse visage blanche',prix:50,desc:"Visage sculpté en relief sous un émail blanc mat, avec ses deux oreilles. Sœur de la tasse vert olive.",stripe:'https://buy.stripe.com/14A28lfeN4ZQ5oB45Xe3e01',vendu:false},
+{id:'b',t:'Tasses',n:5,nom:'Tasse bleu-vert moucheté',prix:35,desc:"Émail bleu-vert profond, moucheté, avec des coulures plus claires et un bord brun. Belle anse bien en main.",stripe:'https://buy.stripe.com/5kQ4gt0jT1NE3gt8mde3e02',vendu:false},
+{id:'a',t:'Tasses',n:2,nom:'Tasse bleu nuit',prix:35,desc:"Bleu nuit intense aux reflets cobalt, qui s'éclaircit en brun sur le bord. Grès laissé brut au pied.",stripe:'https://buy.stripe.com/28EdR34A963U6sF9qhe3e03',vendu:false},
+{id:'c',t:'Gobelets',n:5,nom:'Gobelet opale côtelé',prix:32,desc:"Émail opale aux reflets lavande et rosés sur les rainures du tournage, moitié basse en grès brut. Pour le café, l'eau ou le vin.",stripe:'https://buy.stripe.com/4gM28leaJ0JA5oBbype3e04',vendu:false},
+{id:'f',t:'Gobelets',n:4,nom:'Gobelet blanc élancé',prix:32,desc:"Forme haute et évasée, émail blanc mat qui laisse deviner les lignes du tournage.",stripe:'https://buy.stripe.com/3cIaER7Ml3VMbMZbype3e05',vendu:false},
+{id:'h',t:'Gobelets',n:5,nom:'Gobelet opale à taille pincée',prix:32,desc:"Émail opale, légèrement resserré au milieu pour se tenir naturellement dans la main.",stripe:'https://buy.stripe.com/9B628l6Ih77Y6sF0TLe3e06',vendu:false},
+{id:'e',t:'Bols',n:4,nom:'Bol vert céladon',prix:40,desc:"Vert céladon aux coups de pinceau visibles, rainures de tournage à l'intérieur et bord doré.",stripe:'https://buy.stripe.com/fZuaER4A963U6sFeKBe3e07',vendu:false},
+{id:'i',t:'Bols',n:4,nom:'Bol opale à céréales',prix:35,desc:"Intérieur opale brillant aux nuances bleutées, une touche lavande sur le bord, extérieur moitié émaillé, moitié grès brut. Parfait pour la soupe ou les céréales.",stripe:'https://buy.stripe.com/6oU3cp0jTgIy5oB9qhe3e08',vendu:false},
+{id:'j',t:'Bols',n:4,nom:'Bol bleu nuit',prix:40,desc:"Bleu nuit profond aux nuances cobalt, pied en grès brut. Un bol qui donne envie de le garder dans les mains.",stripe:'https://buy.stripe.com/4gMbIV9Utdwm9ER7i9e3e09',vendu:false},
+{id:'l',t:'Coupelles',n:3,nom:'Coupelles vert olive, la paire',prix:32,desc:"Deux petites coupelles en émail vert olive brillant, à la paroi texturée à l'outil. Vendues ensemble. Pour le saké, les bagues ou les noyaux.",stripe:'https://buy.stripe.com/dRmfZbaYx4ZQ4kx1XPe3e0a',vendu:false},
+{id:'m',t:'Vases',n:2,nom:'Mini vase blanc',prix:22,desc:"Petit vase rond à col court, émail blanc crème brillant. Pour un arrangement floral minimaliste ou les moustaches noires de votre chat.",stripe:'https://buy.stripe.com/4gM28l7MlboecR345Xe3e0b',vendu:false},
+{id:'n',t:'Vases',n:4,nom:'Mini soliflore bleu nuit à col évasé',prix:22,desc:"Émail bleu nuit moucheté et col légèrement évasé, avec un pied en grès rouge laissé brut. Les moustaches blanches de votre chat iraient très bien avec sa couleur foncée.",stripe:'https://buy.stripe.com/bJedR31nXakabMZ1XPe3e0c',vendu:false},
+{id:'o',t:'Vases',n:3,nom:'Mini vase bleu nuit à col étroit',prix:22,desc:"Bleu nuit profond aux reflets cobalt, avec la lèvre et le pied en grès laissés bruts. Pour les moustaches de votre chat ou un petit arrangement de fleurs séchées.",stripe:'https://buy.stripe.com/00w7sF7MlfEuaIVgSJe3e0d',vendu:false},
+{id:'p',t:'Bols',n:5,nom:'Bol à trempette opale',prix:25,desc:"Intérieur opale aux nuances bleutées et bande lavande. L'extérieur en grès brut a un ressaut à mi-hauteur. Pour les trempettes, les olives ou les truffes au chocolat.",stripe:'https://buy.stripe.com/aFabIVaYxcsibMZ5a1e3e0e',vendu:false},
+{id:'q',t:'Bols',n:2,nom:'Grand bol opale spiralé',prix:42,desc:"Deux grès mélangés au tournage dessinent une spirale discrète sous l'émail opale, avec une bande lavande sur le bord.",stripe:'https://buy.stripe.com/14A7sF5Ed0JA5oBdGxe3e0f',vendu:false},
+{id:'r',t:'Bols',n:2,nom:'Grand bol opale tourbillon',prix:42,desc:"Intérieur opale tourbillonnant et bande lavande sur le bord. Le bas de l'extérieur est en grès brut.",stripe:'https://buy.stripe.com/28E6oBfeN3VMaIV8mde3e0g',vendu:false},
+{id:'s',t:'Bols',n:2,nom:'Bol opale à céréales',prix:35,desc:"Intérieur opale avec une spirale au fond, une bande bleu lavande et un extérieur en grès moucheté.",stripe:'https://buy.stripe.com/fZu3cp4A90JA3gt8mde3e0h',vendu:false},
+{id:'t',t:'Coupelles',n:5,nom:'Coupelle céladon',prix:20,desc:"Petite coupelle ronde d'un vert céladon moucheté, à l'intérieur brillant. Pour les bijoux, les épices qu'on saupoudre souvent ou la sauce soya.",stripe:'https://buy.stripe.com/28E3cpc2B77Y04h9qhe3e0i',vendu:false}
 ];
 const MAIL='petitpotdebeurre@gmail.com';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -162,6 +179,15 @@ grid.innerHTML=P.map(p=>{
   const act=p.vendu?'':(p.stripe?`<a class="btn" href="${esc(p.stripe)}">Acheter · paiement sécurisé</a>`:`<a class="btn alt" href="mailto:${MAIL}?subject=${sujet}">Réserver par courriel</a><span class="mail">ou écrire à ${MAIL}</span>`);
   return `<article class="card${p.vendu?' sold':''}"><div class="gal"><div class="strip">${imgs}</div>${nav}${p.vendu?'<span class="tag">Vendu</span>':''}</div><div class="info"><div class="row"><h3>${esc(p.nom)}</h3><span class="price">${p.prix} $</span></div><p>${esc(p.desc)}</p>${act}</div></article>`;
 }).join('');
+
+const ORDRE=['Tasses','Gobelets','Bols','Coupelles','Vases'];
+const fb=document.getElementById('filtres');
+const cartes=[...grid.children];
+const cats=[['Tout',P.length],...ORDRE.map(t=>[t,P.filter(p=>p.t===t).length]).filter(x=>x[1])];
+fb.innerHTML=cats.map(([t,c],i)=>`<button type="button" data-t="${t}" aria-pressed="${i===0}">${t}<small>${c}</small></button>`).join('');
+fb.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  fb.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  cartes.forEach((c,i)=>c.hidden=!(b.dataset.t==='Tout'||P[i].t===b.dataset.t));});
 for(const g of grid.querySelectorAll('.gal')){
   const s=g.querySelector('.strip'),d=[...g.querySelectorAll('.dots i')];
   const cur=()=>Math.round(s.scrollLeft/s.clientWidth);
