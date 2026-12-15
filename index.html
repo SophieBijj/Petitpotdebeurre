@@ -152,6 +152,8 @@ footer .vire{flex-basis:100%;font-style:italic;font-size:14px;margin:6px 0 0;ove
 // Pour chaque pièce : stripe = lien de paiement Stripe (laisser "" pour la réservation par courriel), vendu = true quand la pièce est partie.
 const P=[
 {id:'d',t:'Tasses',n:4,nom:'Tasse visage vert olive',prix:50,desc:"Émail vert olive brillant, un visage modelé à la main et deux petites oreilles. Une tasse qui vous regarde boire votre café.",stripe:'https://buy.stripe.com/7sY3cp9UteAqcR36e5e3e00',vendu:false},
+{id:'t',t:'Coupelles',n:5,nom:'Coupelle céladon',prix:20,desc:"Petite coupelle ronde d'un vert céladon moucheté, à l'intérieur brillant. Pour les bijoux, les épices qu'on saupoudre souvent ou la sauce soya.",stripe:'https://buy.stripe.com/28E3cpc2B77Y04h9qhe3e0i',vendu:false},
+{id:'r',t:'Bols',n:2,nom:'Grand bol opale tourbillon',prix:42,desc:"Intérieur opale tourbillonnant et bande lavande sur le bord. Le bas de l'extérieur est en grès brut.",stripe:'https://buy.stripe.com/28E6oBfeN3VMaIV8mde3e0g',vendu:false},
 {id:'k',t:'Tasses',n:1,nom:'Tasse visage blanche',prix:50,desc:"Visage sculpté en relief sous un émail blanc mat, avec ses deux oreilles. Sœur de la tasse vert olive.",stripe:'https://buy.stripe.com/14A28lfeN4ZQ5oB45Xe3e01',vendu:false},
 {id:'b',t:'Tasses',n:5,nom:'Tasse bleu-vert moucheté',prix:35,desc:"Émail bleu-vert profond, moucheté, avec des coulures plus claires et un bord brun. Belle anse bien en main.",stripe:'https://buy.stripe.com/5kQ4gt0jT1NE3gt8mde3e02',vendu:false},
 {id:'a',t:'Tasses',n:2,nom:'Tasse bleu nuit',prix:35,desc:"Bleu nuit intense aux reflets cobalt, qui s'éclaircit en brun sur le bord. Grès laissé brut au pied.",stripe:'https://buy.stripe.com/28EdR34A963U6sF9qhe3e03',vendu:false},
@@ -167,9 +169,7 @@ const P=[
 {id:'o',t:'Vases',n:3,nom:'Mini vase bleu nuit à col étroit',prix:22,desc:"Bleu nuit profond aux reflets cobalt, avec la lèvre et le pied en grès laissés bruts. Pour les moustaches de votre chat ou un petit arrangement de fleurs séchées.",stripe:'https://buy.stripe.com/00w7sF7MlfEuaIVgSJe3e0d',vendu:false},
 {id:'p',t:'Bols',n:5,nom:'Bol à trempette opale',prix:25,desc:"Intérieur opale aux nuances bleutées et bande lavande. L'extérieur en grès brut a un ressaut à mi-hauteur. Pour les trempettes, les olives ou les truffes au chocolat.",stripe:'https://buy.stripe.com/aFabIVaYxcsibMZ5a1e3e0e',vendu:false},
 {id:'q',t:'Bols',n:2,nom:'Grand bol opale spiralé',prix:42,desc:"Deux grès mélangés au tournage dessinent une spirale discrète sous l'émail opale, avec une bande lavande sur le bord.",stripe:'https://buy.stripe.com/14A7sF5Ed0JA5oBdGxe3e0f',vendu:false},
-{id:'r',t:'Bols',n:2,nom:'Grand bol opale tourbillon',prix:42,desc:"Intérieur opale tourbillonnant et bande lavande sur le bord. Le bas de l'extérieur est en grès brut.",stripe:'https://buy.stripe.com/28E6oBfeN3VMaIV8mde3e0g',vendu:false},
-{id:'s',t:'Bols',n:2,nom:'Bol opale à céréales',prix:35,desc:"Intérieur opale avec une spirale au fond, une bande bleu lavande et un extérieur en grès moucheté.",stripe:'https://buy.stripe.com/fZu3cp4A90JA3gt8mde3e0h',vendu:false},
-{id:'t',t:'Coupelles',n:5,nom:'Coupelle céladon',prix:20,desc:"Petite coupelle ronde d'un vert céladon moucheté, à l'intérieur brillant. Pour les bijoux, les épices qu'on saupoudre souvent ou la sauce soya.",stripe:'https://buy.stripe.com/28E3cpc2B77Y04h9qhe3e0i',vendu:false}
+{id:'s',t:'Bols',n:2,nom:'Bol opale à céréales',prix:35,desc:"Intérieur opale avec une spirale au fond, une bande bleu lavande et un extérieur en grès moucheté.",stripe:'https://buy.stripe.com/fZu3cp4A90JA3gt8mde3e0h',vendu:false}
 ];
 const MAIL='petitpotdebeurre@gmail.com';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
