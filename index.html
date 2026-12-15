@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Petit pot de beurre</title>
-<meta name="claude:search" content="Boutique en ligne de céramique faite main : tasses, gobelets, bols et petits vases uniques, avec photos, prix et réservation. Fond crème avec aquarelle jaune, typographie à empattements, grille de pièces avec galerie de photos par pièce. Ramassage sur le Plateau, à Montréal.">
+<meta name="claude:search" content="Boutique en ligne de céramique faite main : tasses, verres, bols et petits vases uniques, avec photos, prix et réservation. Fond crème avec aquarelle jaune, typographie à empattements, grille de pièces avec galerie de photos par pièce. Ramassage sur le Plateau, à Montréal.">
 <meta name="description" content="Céramique faite main à Montréal. Bols, tasses et vases en pièces uniques, ramassage sur le Plateau.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://petitpotdebeurre.ca/">
@@ -113,7 +113,7 @@ html{scroll-padding-top:20px;scroll-behavior:smooth;zoom:.9}
 @media(max-width:720px){.about{grid-template-columns:1fr}}
 </style>
 <section id="apropos" class="wrap about">
-  <img src="img/sophie.jpg" alt="Sophie assise par terre, un bol vert céladon dans les mains, entourée de ses tasses, gobelets et bols" loading="lazy">
+  <img src="img/sophie.jpg" alt="Sophie assise par terre, un bol vert céladon dans les mains, entourée de ses tasses, verres et bols" loading="lazy">
   <div>
     <h2>À propos</h2>
     <p>Je m'appelle Sophie. Je tourne, j'émaille et je cuis chaque pièce à la main, à Montréal.</p>
@@ -162,25 +162,25 @@ footer .vire{flex-basis:100%;font-style:italic;font-size:14px;margin:6px 0 0;ove
 {
 // Pour chaque pièce : stripe = lien de paiement Stripe (laisser "" pour la réservation par courriel), vendu = true quand la pièce est partie.
 const P=[
-{id:'d',t:'Tasses',n:4,nom:'Tasse visage vert olive',prix:50,desc:"Émail vert olive brillant, un visage modelé à la main et deux petites oreilles. Une tasse qui vous regarde boire votre café.",stripe:'https://buy.stripe.com/fZu8wJfeN4ZQ04hgSJe3e0k',vendu:false},
-{id:'t',t:'Coupelles',n:5,nom:'Coupelle céladon',prix:20,desc:"Petite coupelle ronde d'un vert céladon moucheté, à l'intérieur brillant. Pour les bijoux, les épices qu'on saupoudre souvent ou la sauce soya.",stripe:'https://buy.stripe.com/28E3cpc2B77Y04h9qhe3e0i',vendu:false},
-{id:'r',t:'Bols',n:2,nom:'Grand bol opale tourbillon',prix:42,desc:"Intérieur opale tourbillonnant et bande lavande sur le bord. Le bas de l'extérieur est en grès brut.",stripe:'https://buy.stripe.com/28E6oBfeN3VMaIV8mde3e0g',vendu:false},
-{id:'k',t:'Tasses',n:1,nom:'Tasse visage blanche',prix:50,desc:"Visage sculpté en relief sous un émail blanc mat, avec ses deux oreilles. Sœur de la tasse vert olive.",stripe:'https://buy.stripe.com/9B614hfeNakaeZb7i9e3e0l',vendu:false},
-{id:'b',t:'Tasses',n:5,nom:'Tasse bleu-vert moucheté',prix:35,desc:"Émail bleu-vert profond, moucheté, avec des coulures plus claires et un bord brun. Belle anse bien en main.",stripe:'https://buy.stripe.com/9B6bIV3w577Yg3fdGxe3e0m',vendu:false},
-{id:'a',t:'Tasses',n:2,nom:'Tasse bleu nuit',prix:35,desc:"Bleu nuit intense aux reflets cobalt, qui s'éclaircit en brun sur le bord. Grès laissé brut au pied.",stripe:'https://buy.stripe.com/6oU6oB5Ed1NE4kx0TLe3e0n',vendu:false},
-{id:'c',t:'Gobelets',n:5,nom:'Gobelet opale côtelé',prix:32,desc:"Émail opale aux reflets lavande et rosés sur les rainures du tournage, moitié basse en grès brut. Pour le café, l'eau ou le vin.",stripe:'https://buy.stripe.com/4gMbIV3w52RI7wJ5a1e3e0o',vendu:false},
-{id:'f',t:'Gobelets',n:4,nom:'Gobelet blanc élancé',prix:32,desc:"Forme haute et évasée, émail blanc mat qui laisse deviner les lignes du tournage.",stripe:'https://buy.stripe.com/aFa8wJd6F77YbMZeKBe3e0p',vendu:false},
-{id:'h',t:'Gobelets',n:5,nom:'Gobelet opale à taille pincée',prix:32,desc:"Émail opale, légèrement resserré au milieu pour se tenir naturellement dans la main.",stripe:'https://buy.stripe.com/dRm3cpgiR9g6g3fgSJe3e0q',vendu:false},
-{id:'e',t:'Bols',n:4,nom:'Bol vert céladon',prix:40,desc:"Vert céladon aux coups de pinceau visibles, rainures de tournage à l'intérieur et bord doré.",stripe:'https://buy.stripe.com/cNiaER6IheAq6sF45Xe3e0r',vendu:false},
-{id:'i',t:'Bols',n:4,nom:'Bol opale à céréales',prix:35,desc:"Intérieur opale brillant aux nuances bleutées, une touche lavande sur le bord, extérieur moitié émaillé, moitié grès brut. Parfait pour la soupe ou les céréales.",stripe:'https://buy.stripe.com/14A7sFd6F2RI5oB45Xe3e0j',vendu:false},
-{id:'j',t:'Bols',n:4,nom:'Bol bleu nuit',prix:40,desc:"Bleu nuit profond aux nuances cobalt, pied en grès brut. Un bol qui donne envie de le garder dans les mains.",stripe:'https://buy.stripe.com/eVq9ANfeN63UaIV31Te3e0s',vendu:false},
-{id:'l',t:'Coupelles',n:3,nom:'Coupelles vert olive, la paire',prix:32,desc:"Deux petites coupelles en émail vert olive brillant, à la paroi texturée à l'outil. Vendues ensemble. Pour le saké, les bagues ou les noyaux.",stripe:'https://buy.stripe.com/dRmfZbaYx4ZQ4kx1XPe3e0a',vendu:false},
-{id:'m',t:'Vases',n:2,nom:'Mini vase blanc',prix:22,desc:"Petit vase rond à col court, émail blanc crème brillant. Pour un arrangement floral minimaliste ou les moustaches noires de votre chat.",stripe:'https://buy.stripe.com/4gM28l7MlboecR345Xe3e0b',vendu:false},
-{id:'n',t:'Vases',n:4,nom:'Mini soliflore bleu nuit à col évasé',prix:22,desc:"Émail bleu nuit moucheté et col légèrement évasé, avec un pied en grès rouge laissé brut. Les moustaches blanches de votre chat iraient très bien avec sa couleur foncée.",stripe:'https://buy.stripe.com/bJedR31nXakabMZ1XPe3e0c',vendu:false},
-{id:'o',t:'Vases',n:3,nom:'Mini vase bleu nuit à col étroit',prix:22,desc:"Bleu nuit profond aux reflets cobalt, avec la lèvre et le pied en grès laissés bruts. Pour les moustaches de votre chat ou un petit arrangement de fleurs séchées.",stripe:'https://buy.stripe.com/00w7sF7MlfEuaIVgSJe3e0d',vendu:false},
-{id:'p',t:'Bols',n:5,nom:'Bol à trempette opale',prix:25,desc:"Intérieur opale aux nuances bleutées et bande lavande. L'extérieur en grès brut a un ressaut à mi-hauteur. Pour les trempettes, les olives ou les truffes au chocolat.",stripe:'https://buy.stripe.com/aFabIVaYxcsibMZ5a1e3e0e',vendu:false},
-{id:'q',t:'Bols',n:2,nom:'Grand bol opale spiralé',prix:42,desc:"Deux grès mélangés au tournage dessinent une spirale discrète sous l'émail opale, avec une bande lavande sur le bord.",stripe:'https://buy.stripe.com/14A7sF5Ed0JA5oBdGxe3e0f',vendu:false},
-{id:'s',t:'Bols',n:2,nom:'Bol opale à céréales',prix:35,desc:"Intérieur opale avec une spirale au fond, une bande bleu lavande et un extérieur en grès moucheté.",stripe:'https://buy.stripe.com/fZu3cp4A90JA3gt8mde3e0h',vendu:false}
+{id:'d',code:'TAS-01',t:'Tasses',n:4,nom:'Tasse visage vert olive',prix:50,desc:"Émail vert olive brillant, un visage modelé à la main et deux petites oreilles. Une tasse qui vous regarde boire votre café.",stripe:'https://buy.stripe.com/fZu8wJfeN4ZQ04hgSJe3e0k',vendu:false},
+{id:'t',code:'COU-01',t:'Coupelles',n:5,nom:'Coupelle céladon',prix:20,desc:"Petite coupelle ronde d'un vert céladon moucheté, à l'intérieur brillant. Pour les bijoux, les épices qu'on saupoudre souvent ou la sauce soya.",stripe:'https://buy.stripe.com/28E3cpc2B77Y04h9qhe3e0i',vendu:false},
+{id:'r',code:'BOL-01',t:'Bols',n:2,nom:'Grand bol opale tourbillon',prix:42,desc:"Intérieur opale tourbillonnant et bande lavande sur le bord. Le bas de l'extérieur est en grès brut.",stripe:'https://buy.stripe.com/28E6oBfeN3VMaIV8mde3e0g',vendu:false},
+{id:'k',code:'TAS-02',t:'Tasses',n:1,nom:'Tasse visage blanche',prix:50,desc:"Visage sculpté en relief sous un émail blanc mat, avec ses deux oreilles. Sœur de la tasse vert olive.",stripe:'https://buy.stripe.com/9B614hfeNakaeZb7i9e3e0l',vendu:false},
+{id:'b',code:'TAS-03',t:'Tasses',n:5,nom:'Tasse bleu-vert moucheté',prix:35,desc:"Émail bleu-vert profond, moucheté, avec des coulures plus claires et un bord brun. Belle anse bien en main.",stripe:'https://buy.stripe.com/9B6bIV3w577Yg3fdGxe3e0m',vendu:false},
+{id:'a',code:'TAS-04',t:'Tasses',n:2,nom:'Tasse bleu nuit',prix:35,desc:"Bleu nuit intense aux reflets cobalt, qui s'éclaircit en brun sur le bord. Grès laissé brut au pied.",stripe:'https://buy.stripe.com/6oU6oB5Ed1NE4kx0TLe3e0n',vendu:false},
+{id:'c',code:'VER-01',t:'Verres',n:5,nom:'Verre opale côtelé',prix:32,desc:"Émail opale aux reflets lavande et rosés sur les rainures du tournage, moitié basse en grès brut. Pour le café, l'eau ou le vin.",stripe:'https://buy.stripe.com/4gMbIV3w52RI7wJ5a1e3e0o',vendu:false},
+{id:'f',code:'VER-02',t:'Verres',n:4,nom:'Verre blanc élancé',prix:32,desc:"Forme haute et évasée, émail blanc mat qui laisse deviner les lignes du tournage.",stripe:'https://buy.stripe.com/aFa8wJd6F77YbMZeKBe3e0p',vendu:false},
+{id:'h',code:'VER-03',t:'Verres',n:5,nom:'Verre opale à taille pincée',prix:32,desc:"Émail opale, légèrement resserré au milieu pour se tenir naturellement dans la main.",stripe:'https://buy.stripe.com/dRm3cpgiR9g6g3fgSJe3e0q',vendu:false},
+{id:'e',code:'BOL-02',t:'Bols',n:4,nom:'Bol vert céladon',prix:40,desc:"Vert céladon aux coups de pinceau visibles, rainures de tournage à l'intérieur et bord doré.",stripe:'https://buy.stripe.com/cNiaER6IheAq6sF45Xe3e0r',vendu:false},
+{id:'i',code:'BOL-03',t:'Bols',n:4,nom:'Bol opale à céréales',prix:35,desc:"Intérieur opale brillant aux nuances bleutées, une touche lavande sur le bord, extérieur moitié émaillé, moitié grès brut. Parfait pour la soupe ou les céréales.",stripe:'https://buy.stripe.com/14A7sFd6F2RI5oB45Xe3e0j',vendu:false},
+{id:'j',code:'BOL-04',t:'Bols',n:4,nom:'Bol bleu nuit',prix:40,desc:"Bleu nuit profond aux nuances cobalt, pied en grès brut. Un bol qui donne envie de le garder dans les mains.",stripe:'https://buy.stripe.com/eVq9ANfeN63UaIV31Te3e0s',vendu:false},
+{id:'l',code:'COU-02',t:'Coupelles',n:3,nom:'Coupelles vert olive, la paire',prix:32,desc:"Deux petites coupelles en émail vert olive brillant, à la paroi texturée à l'outil. Vendues ensemble. Pour le saké, les bagues ou les noyaux.",stripe:'https://buy.stripe.com/dRmfZbaYx4ZQ4kx1XPe3e0a',vendu:false},
+{id:'m',code:'VAS-01',t:'Vases',n:2,nom:'Mini vase blanc',prix:22,desc:"Petit vase rond à col court, émail blanc crème brillant. Pour un arrangement floral minimaliste ou les moustaches noires de votre chat.",stripe:'https://buy.stripe.com/4gM28l7MlboecR345Xe3e0b',vendu:false},
+{id:'n',code:'VAS-02',t:'Vases',n:4,nom:'Mini soliflore bleu nuit à col évasé',prix:22,desc:"Émail bleu nuit moucheté et col légèrement évasé, avec un pied en grès rouge laissé brut. Les moustaches blanches de votre chat iraient très bien avec sa couleur foncée.",stripe:'https://buy.stripe.com/bJedR31nXakabMZ1XPe3e0c',vendu:false},
+{id:'o',code:'VAS-03',t:'Vases',n:3,nom:'Mini vase bleu nuit à col étroit',prix:22,desc:"Bleu nuit profond aux reflets cobalt, avec la lèvre et le pied en grès laissés bruts. Pour les moustaches de votre chat ou un petit arrangement de fleurs séchées.",stripe:'https://buy.stripe.com/00w7sF7MlfEuaIVgSJe3e0d',vendu:false},
+{id:'p',code:'BOL-05',t:'Bols',n:5,nom:'Bol à trempette opale',prix:25,desc:"Intérieur opale aux nuances bleutées et bande lavande. L'extérieur en grès brut a un ressaut à mi-hauteur. Pour les trempettes, les olives ou les truffes au chocolat.",stripe:'https://buy.stripe.com/aFabIVaYxcsibMZ5a1e3e0e',vendu:false},
+{id:'q',code:'BOL-06',t:'Bols',n:2,nom:'Grand bol opale spiralé',prix:42,desc:"Deux grès mélangés au tournage dessinent une spirale discrète sous l'émail opale, avec une bande lavande sur le bord.",stripe:'https://buy.stripe.com/14A7sF5Ed0JA5oBdGxe3e0f',vendu:false},
+{id:'s',code:'BOL-07',t:'Bols',n:2,nom:'Bol opale à céréales',prix:35,desc:"Intérieur opale avec une spirale au fond, une bande bleu lavande et un extérieur en grès moucheté.",stripe:'https://buy.stripe.com/fZu3cp4A90JA3gt8mde3e0h',vendu:false}
 ];
 const MAIL='petitpotdebeurre@gmail.com';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -193,7 +193,7 @@ grid.innerHTML=P.map(p=>{
   return `<article class="card${p.vendu?' sold':''}"><div class="gal"><div class="strip">${imgs}</div>${nav}${p.vendu?'<span class="tag">Vendu</span>':''}</div><div class="info"><div class="row"><h3>${esc(p.nom)}</h3><span class="price">${p.prix} $</span></div><p>${esc(p.desc)}</p>${act}</div></article>`;
 }).join('');
 
-const ORDRE=['Tasses','Gobelets','Bols','Coupelles','Vases'];
+const ORDRE=['Tasses','Verres','Bols','Coupelles','Vases'];
 const fb=document.getElementById('filtres');
 const cartes=[...grid.children];
 const cats=[['Tout',P.length],...ORDRE.map(t=>[t,P.filter(p=>p.t===t).length]).filter(x=>x[1])];
