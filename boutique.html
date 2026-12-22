@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Toutes les pièces · Petit pot de beurre</title>
+<meta name="claude:search" content="Boutique en ligne de céramique faite main : tasses, verres, bols et petits vases uniques, avec photos, prix et réservation. Fond crème avec aquarelle jaune, typographie à empattements, grille de pièces avec galerie de photos par pièce. Ramassage sur le Plateau, à Montréal.">
+<meta name="description" content="Céramique faite main à Montréal. Bols, tasses et vases en pièces uniques, ramassage sur le Plateau.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://petitpotdebeurre.ca/boutique.html">
+<meta property="og:site_name" content="Petit pot de beurre">
+<meta property="og:title" content="Petit pot de beurre · Bols, tasses, vases">
+<meta property="og:description" content="Céramiques tournées et émaillées à Montréal. Il n'y en a pas deux pareilles, choisissez celle qui vous appelle.">
+<meta property="og:image" content="https://petitpotdebeurre.ca/img/partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tasse visage blanche, Petit pot de beurre, bols, tasses, vases, utiles et uniques">
+<meta property="og:locale" content="fr_CA">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Hahmlet:wght@700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top mini">
+  <div class="wrap nav">
+    <a class="logo" href="./">Petit pot de beurre</a>
+    <nav><a href="./">Accueil</a><a href="./#apropos">À propos</a><a href="#ramassage">Où récupérer vos pièces</a></nav>
+  </div>
+</header>
+
+<main id="pieces" class="shop wrap">
+  <a class="back" href="./">← Accueil</a>
+  <h2>Toutes les pièces</h2>
+  <p class="lead">Faites glisser les photos pour voir chaque pièce sous tous ses angles.</p>
+  <div class="filtres" id="filtres" role="group" aria-label="Filtrer par sorte"></div>
+  <div class="grid" id="grid"></div>
+</main>
+
+<section class="band">
+  <div class="wrap cols">
+    <div id="ramassage">
+      <h2>Où récupérer vos pièces</h2>
+      <p>Ramassage à l'atelier sur le Plateau (livraison non disponible pour l'instant) :</p>
+      <p><strong>1996 avenue Laurier Est, Montréal</strong></p>
+      <p>Je vous écrirai dans les 48 h suivant votre paiement pour fixer un moment pour récupérer vos pièces.</p>
+    </div>
+    <div>
+      <h3>Bon à savoir</h3>
+      <p>Compatible lave-vaisselle. Un lavage doux est recommandé pour garder l'éclat de l'émail plus longtemps.</p>
+      <p>Chaque pièce est façonnée à la main : de petites variations de forme et d'émail font partie de son caractère.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>Petit pot de beurre · céramique faite main à Montréal</span>
+    <span>Questions : <a href="mailto:petitpotdebeurre@gmail.com">petitpotdebeurre@gmail.com</a> · Instagram <a href="https://www.instagram.com/p.potdebeurre/">@p.potdebeurre</a></span>
+    <p class="vire">«&nbsp;Petit pot de beurre, quand te dé-petit-pot-de-beurreriseras-tu&nbsp;?<br>– Je me dé-petit-pot-de-beurreriserai quand tous les petits pots de beurre se seront dé-petit-pot-de-beurrerisés.&nbsp;»</p>
+  </div>
+</footer>
+
+<script src="pieces.js"></script>
+<script src="boutique.js"></script>
+<script>
+{const ok=p=>!(p.vendu||p.reserve);
+const O=['Tasses','Verres','Bols','Coupelles','Vases'],tri=a=>a.slice().sort((x,y)=>O.indexOf(x.t)-O.indexOf(y.t));
+boutique([...tri(P.filter(ok)),...tri(P.filter(p=>!ok(p)))],true);}
+</script>
+</body>
+</html>
