@@ -68,7 +68,7 @@
 <script>
 {const ok=p=>!(p.vendu||p.reserve);
 const O=['Tasses','Verres','Bols','Coupelles','Vases'],tri=a=>a.slice().sort((x,y)=>O.indexOf(x.t)-O.indexOf(y.t));
-boutique([...tri(P.filter(ok)),...tri(P.filter(p=>!ok(p)))],true);}
+boutique(tri(P.filter(p=>!p.vendu)),true);}
 </script>
 </body>
 </html>
